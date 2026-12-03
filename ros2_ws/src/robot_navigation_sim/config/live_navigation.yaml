@@ -1,0 +1,126 @@
+
+planner_server:
+  ros__parameters:
+    use_sim_time: true
+    expected_planner_frequency: 1.0
+    costmap_update_timeout: 3.0
+
+    planner_plugins: ["Hybrid","Smac"]
+
+    Hybrid:
+      plugin: "robot_navigation_nav2/HybridGlobalPlanner"
+
+      wheelbase: 0.60
+      max_steer: 0.5235987755982988
+
+      # 规划轮廓增加5厘米安全余量
+      front: 0.80
+      rear: 0.23
+      width: 0.54
+
+      yaw_bins: 72
+      primitive_length: 0.35
+      sample_step: 0.025
+
+      obstacle_weight: 2.0
+      reverse_penalty: 0.35
+      steering_penalty: 0.10
+      switch_penalty: 0.35
+
+      goal_position_tolerance: 0.20
+      goal_yaw_tolerance: 0.17453292519943295
+
+      allow_reverse: true
+      max_expansions: 300000
+      max_planning_time: 15.0
+
+    Smac:
+      plugin: "nav2_smac_planner::SmacPlannerHybrid"
+
+      downsample_costmap: false
+      allow_unknown: false
+
+      tolerance: 0.20
+
+      max_iterations: 300000
+      max_planning_time: 15.0
+
+      motion_model_for_search: "REEDS_SHEPP"
+
+      angle_quantization_bins: 72
+      minimum_turning_radius: 1.0392304845
+
+      reverse_penalty: 1.35
+      change_penalty: 0.0
+      non_straight_penalty: 1.10
+      cost_penalty: 2.0
+      retrospective_penalty: 0.0
+
+      analytic_expansion_ratio: 3.5
+      analytic_expansion_max_length: 5.5
+
+      lookup_table_size: 10.0
+
+      cache_obstacle_heuristic: false
+      smooth_path: false
+      debug_visualizations: false
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+
+      use_sim_time: true
+
+      global_frame: map
+      robot_base_frame: base_link
+      transform_tolerance: 0.5
+      initial_transform_timeout: 120.0
+
+      update_frequency: 5.0
+      publish_frequency: 5.0
+
+      resolution: 0.05
+      rolling_window: false
+      track_unknown_space: true
+
+      footprint: "[[0.80,0.27],[0.80,-0.27],[-0.23,-0.27],[-0.23,0.27]]"
+      footprint_padding: 0.0
+
+      always_send_full_costmap: true
+
+      plugins:
+        - static_layer
+        - obstacle_layer
+        - inflation_layer
+
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_topic: /map
+        map_subscribe_transient_local: true
+        subscribe_to_updates: true
+
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        enabled: true
+        combination_method: 1
+
+        observation_sources: scan
+
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          marking: true
+          clearing: true
+          obstacle_max_range: 10.0
+          obstacle_min_range: 0.12
+          raytrace_max_range: 12.0
+          raytrace_min_range: 0.0
+          max_obstacle_height: 2.0
+          inf_is_valid: true
+
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        inflation_radius: 0.8
+        cost_scaling_factor: 3.0
+        inflate_unknown: false
+        inflate_around_unknown: false

@@ -1,0 +1,27 @@
+
+<library path="astar_global_planner">
+
+  <class
+    name="robot_navigation_nav2/AStarGlobalPlanner"
+    type="robot_navigation_nav2::AStarGlobalPlanner"
+    base_class_type="nav2_core::GlobalPlanner">
+
+    <description>
+      Custom grid-based A star planner.
+    </description>
+
+  </class>
+
+  <class
+    name="robot_navigation_nav2/HybridGlobalPlanner"
+    type="robot_navigation_nav2::HybridGlobalPlanner"
+    base_class_type="nav2_core::GlobalPlanner">
+
+    <description>
+      Cost-aware Hybrid A star with Ackermann kinematics
+      and vehicle footprint collision checking.
+    </description>
+
+  </class>
+
+</library>

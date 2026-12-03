@@ -1,0 +1,2 @@
+scenario,status,attempts,replans,stops,waits,sim_time_s,planning_ms,brake_time_s,brake_displacement_m,goal_error_m,yaw_error_rad
+dynamic_detour,GOAL_REACHED,2,1,1,0,22.74,337.886,0.5,0.1125,0.134087,0.158048

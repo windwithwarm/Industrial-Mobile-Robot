@@ -1,0 +1,11 @@
+time,event,detail
+0,PLANNING,dynamic_detour
+0,PLAN_RESULT,SUCCESS
+0,TRACKING,new_path
+3,OBSTACLE_ADDED,dynamic_detour
+3,STOPPING,path_invalidated
+3.5,STOPPED,vehicle_stationary
+3.5,REPLANNING,dynamic_detour
+3.5,PLAN_RESULT,SUCCESS
+3.5,TRACKING,new_path
+22.74,GOAL_REACHED,dynamic_detour

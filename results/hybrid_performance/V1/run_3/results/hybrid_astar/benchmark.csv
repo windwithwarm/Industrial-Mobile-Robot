@@ -1,0 +1,7 @@
+scenario,lambda,status,length_m,time_ms,expanded,position_error_m,yaw_error_rad,reverse_m,gear_changes,mean_reference_cost,max_reference_cost,objective
+detour_lambda0,0,SUCCESS,10.15,2166.21,19222,0.131246,0.156304,0,0,26.8529,71,10.4125
+detour_lambda8,8,SUCCESS,10.85,5812.69,54372,0.179375,0.132123,0,0,0.706422,7,11.461
+reverse_parking,2,SUCCESS,3.15,17.329,231,0.15,0,3.15,0,0,0,4.2525
+blocked_goal,2,INVALID_GOAL,0,0.002665,0,0,0,0,0,0,0,0
+no_path,2,NO_PATH,0,59.1424,633,0,0,0,0,0,0,0
+expansion_limit,2,EXPANSION_LIMIT,0,0.055927,1,0,0,0,0,0,0,0

@@ -1,0 +1,3 @@
+algorithm,path_length,expanded_nodes,planning_time_ms,path_found
+Dijkstra,44,556,0.482356,1
+AStar,44,251,0.665264,1

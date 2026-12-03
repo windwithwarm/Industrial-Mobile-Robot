@@ -1,0 +1,15 @@
+time,event,detail
+0,PLANNING,blocked_corridor
+0,PLAN_RESULT,SUCCESS
+0,TRACKING,new_path
+3,OBSTACLE_ADDED,blocked_corridor
+3,STOPPING,path_invalidated
+3.5,STOPPED,vehicle_stationary
+3.5,REPLANNING,blocked_corridor
+3.5,PLAN_RESULT,NO_PATH
+3.5,WAITING,corridor_blocked
+5.5,OBSTACLE_REMOVED,corridor_reopened
+5.5,REPLANNING,blocked_corridor
+5.5,PLAN_RESULT,SUCCESS
+5.5,TRACKING,new_path
+13.08,GOAL_REACHED,blocked_corridor
